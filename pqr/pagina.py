@@ -101,14 +101,14 @@ PLANTILLA = """<!doctype html>
   :root {{
     --fondo: #f4f6f9; --tarjeta: #ffffff; --texto: #18202b; --suave: #5f6b7a; --borde: #e3e8ee;
     --sombra: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .05);
-    --vencida: #7a1f2b; --vencida-fondo: #f9e6e8; --rojo: #d92d20; --rojo-fondo: #fdecea;
+    --vencida: #1f2328; --vencida-texto: #ffffff; --rojo: #d92d20; --rojo-fondo: #fdecea;
     --amarillo: #b54708; --amarillo-fondo: #fef4e6; --verde: #067647; --verde-fondo: #e7f6ee;
     --acento: #1d4ed8;
   }}
   @media (prefers-color-scheme: dark) {{
     :root {{
       --fondo: #0f141a; --tarjeta: #171e27; --texto: #e6ebf1; --suave: #98a4b3; --borde: #263140;
-      --sombra: none; --vencida: #f29aa6; --vencida-fondo: #3a1d23; --rojo: #ff8a80; --rojo-fondo: #3b1f1d;
+      --sombra: none; --vencida: #e6ebf1; --vencida-texto: #0f141a; --rojo: #ff8a80; --rojo-fondo: #3b1f1d;
       --amarillo: #f5b860; --amarillo-fondo: #3a2c17; --verde: #6fd3a0; --verde-fondo: #173326; --acento: #7aa2ff;
     }}
   }}
@@ -141,7 +141,7 @@ PLANTILLA = """<!doctype html>
   .plazo {{ display: flex; flex-direction: column; text-align: right; }}
   .tiempo {{ font-weight: 700; font-variant-numeric: tabular-nums; }}
   .vence {{ color: var(--suave); font-size: .8rem; }}
-  .vencida {{ border-left-color: var(--vencida); }} .vencida .semaforo {{ color: var(--vencida); background: var(--vencida-fondo); }}
+  .vencida {{ border-left-color: var(--vencida); }} .vencida .semaforo {{ color: var(--vencida-texto); background: var(--vencida); }}
   .vencida .tiempo {{ color: var(--vencida); }}
   .rojo {{ border-left-color: var(--rojo); }} .rojo .semaforo {{ color: var(--rojo); background: var(--rojo-fondo); }}
   .amarillo {{ border-left-color: var(--amarillo); }} .amarillo .semaforo {{ color: var(--amarillo); background: var(--amarillo-fondo); }}
