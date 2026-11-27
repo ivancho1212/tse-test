@@ -1,0 +1,12 @@
+{
+  "escenario": "publico_oct_nov_2026",
+  "evaluado_en": "2026-11-18T08:00:00-05:00",
+  "mes": "2026-10",
+  "oportunidad": {
+    "formula": "respondidas_a_tiempo / vencen_en_el_mes × 100",
+    "vencen_en_el_mes": 13,
+    "respondidas_a_tiempo": 9,
+    "valor_pct": 69.2
+  },
+  "abiertas_vencidas": 2
+}

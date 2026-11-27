@@ -1,0 +1,11 @@
+{
+  "zona_horaria": "America/Bogota",
+  "dias_habiles_usuario": 15,
+  "horas_eps": 48,
+  "rojo_horas_eps": 24,
+  "rojo_dias_habiles": 2,
+  "amarillo_dias_habiles": 5,
+  "dominios_eps": [
+    "eps-ejemplo.test"
+  ]
+}

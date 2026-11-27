@@ -1,0 +1,83 @@
+id,instante,evento,radicado,canal,remitente,asunto,tipo,valor
+1,2026-10-06T17:49:29-05:00,radicada,PQR-26-0106,whatsapp,+57 399 555 7758,Información sobre acompañante permitido,peticion,
+2,2026-10-25T18:09:54Z,respuesta,PQR-26-0106,,,,,
+3,2026-10-21T09:00:00-05:00,radicada,PQR-26-0118,correo,pqr@eps-ejemplo.test,SUPERSALUD queja 2026-1187,queja,
+4,2026-10-22T08:30:00-05:00,procedencia,PQR-26-0118,,,,,si
+5,2026-10-23T09:00:01-05:00,respuesta,PQR-26-0118,,,,,
+6,2026-10-29T09:49:07-05:00,radicada,PQR-26-0125,whatsapp,+57 399 555 3796,Pregunta por horario de recogida,peticion,
+7,2026-11-14T18:26:35-05:00,respuesta,PQR-26-0125,,,,,
+8,2026-10-25T11:48:35-05:00,radicada,PQR-26-0121,whatsapp,+57 399 555 3303,El conductor llegó tarde a la cita,queja,
+9,2026-11-04T00:27:20-05:00,procedencia,PQR-26-0121,,,,,si
+10,2026-11-08T20:04:22Z,respuesta,PQR-26-0121,,,,,
+11,2026-10-13T08:00:00-05:00,radicada,PQR-26-0112,web,nubia.montoya@ejemplo.test,Solicitud de certificado de servicio,peticion,
+12,2026-10-14T09:00:00-05:00,procedencia,PQR-26-0112,,,,,si
+13,2026-10-21T16:00:00-05:00,respuesta,PQR-26-0112,,,,,
+14,2026-10-15T03:30:00Z,radicada,PQR-26-0114,web,jairo.rojas@ejemplo.test,Traslado cancelado sin aviso,reclamo,
+15,2026-11-04T10:00:00-05:00,procedencia,PQR-26-0114,,,,,si
+16,2026-11-06T14:00:00Z,respuesta,PQR-26-0114,,,,,
+17,2026-11-17T01:00:00Z,radicada,PQR-26-0133,correo,juridica@eps-ejemplo.test,Requerimiento jurídico urgente,peticion,
+18,2026-10-14T12:32:25-05:00,radicada,PQR-26-0113,web,sandra.barrera@ejemplo.test,Gracias por el servicio puntual,felicitacion,
+19,2026-10-27T19:33:35-05:00,respuesta,PQR-26-0113,,,,,
+20,2026-10-26T19:48:26Z,radicada,PQR-26-0122,telefono,+57 399 555 3835,El vehículo estaba sucio,queja,
+21,2026-10-30T21:43:31-05:00,procedencia,PQR-26-0122,,,,,si
+22,2026-11-07T16:21:24Z,respuesta,PQR-26-0122,,,,,
+23,2026-10-22T15:00:00-05:00,radicada,PQR-26-0120,web,yolanda.montoya@ejemplo.test,El vehículo estaba sucio,queja,
+24,2026-10-30T11:00:00-05:00,procedencia,PQR-26-0999,,,,,si
+25,2026-10-07T16:05:00-05:00,radicada,PQR-26-0108,correo,notificaciones@eps-ejemplo.test,TUTELA 2026-00456 — traslado de paciente a diálisis,reclamo,
+26,2026-10-08T10:00:00-05:00,procedencia,PQR-26-0108,,,,,si
+27,2026-10-09T11:00:00-05:00,respuesta,PQR-26-0108,,,,,
+28,2026-10-05T06:14:58-05:00,radicada,PQR-26-0104,web,omar.rojas@ejemplo.test,Solicitud de cambio de dirección de recogida,peticion,
+29,2026-10-26T04:32:55Z,respuesta,PQR-26-0104,,,,,
+30,2026-10-12T09:20:00-05:00,radicada,PQR-26-0111,whatsapp,+57 399 555 5397,No me recogieron para la diálisis,reclamo,
+31,2026-10-20T11:00:00-05:00,procedencia,PQR-26-0111,,,,,no
+32,2026-11-03T23:59:59-05:00,respuesta,PQR-26-0111,,,,,
+33,2026-10-27T14:00:00-05:00,radicada,PQR-26-0124,correo,juridica@eps-ejemplo.test,Requerimiento Oficina Jurídica caso 77,peticion,
+34,2026-10-29T09:30:00-05:00,respuesta,PQR-26-0124,,,,,
+35,2026-10-05T11:00:00-05:00,radicada,PQR-26-0105,correo,auditoria@eps-ejemplo.test,Consulta sobre autorizaciones de traslado de noviembre,peticion,
+36,2026-10-20T15:00:00-05:00,respuesta,PQR-26-0105,,,,,
+37,2026-10-06T08:00:00-05:00,radicada,PQR-26-0105,web,consuelo.castano@ejemplo.test,Consulta sobre autorizaciones,peticion,
+38,2026-10-30T12:00:00-05:00,radicada,PQR-26-0126,whatsapp,+57 399 555 8842,El conductor llegó tarde a la cita,queja,
+39,2026-11-05T10:00:00-05:00,procedencia,PQR-26-0126,,,,,si
+40,2026-10-02T19:45:00-05:00,radicada,PQR-26-0101,web,alirio.cardenas@ejemplo.test,Solicitud de copia del registro de traslados,peticion,
+41,2026-10-22T10:12:00-05:00,respuesta,PQR-26-0101,,,,,
+42,2026-10-23T09:00:00-05:00,respuesta,PQR-26-0101,,,,,
+43,2026-11-10T09:00:00-05:00,radicada,PQR-26-0130,web,yolanda.salazar@ejemplo.test,Perdí la cita por demora del vehículo,reclamo,
+44,2026-11-11T08:00:00-05:00,cambio_origen,PQR-26-0130,,,,,tutela
+45,2026-11-12T16:00:00-05:00,procedencia,PQR-26-0130,,,,,si
+46,2026-11-13T16:00:00-05:00,radicada,PQR-26-0132,web,wilson.ospina@ejemplo.test,Pregunta por horario de recogida,peticion,
+47,2026-11-04T09:30:00-05:00,radicada,PQR-26-0128,web,alirio.bermudez@ejemplo.test,Denuncia por mal servicio,denuncia,
+48,2026-11-01T20:43:52Z,radicada,PQR-26-0127,web,marisol.bermudez@ejemplo.test,Solicitud de certificado de servicio,peticion,
+49,2026-11-12T17:05:40-05:00,respuesta,PQR-26-0127,,,,,
+50,2026-10-04T08:58:16-05:00,radicada,PQR-26-0103,web,nelson.rincon@ejemplo.test,El vehículo estaba sucio,queja,
+51,2026-10-05T21:28:23-05:00,procedencia,PQR-26-0103,,,,,no
+52,2026-10-08T07:05:55-05:00,respuesta,PQR-26-0103,,,,,
+53,2026-10-27T10:00:00-05:00,radicada,PQR-26-0123,telefono,+57 399 555 8323,Me cobraron un servicio autorizado,reclamo,
+54,2026-10-15T08:40:00-05:00,radicada,PQR-26-0115,correo,pqr@EPS-Ejemplo.test,Traslado de queja Súper Salud SS-889,queja,
+55,2026-10-16T09:00:00-05:00,procedencia,PQR-26-0115,,,,,no
+56,2026-10-17T12:00:00-05:00,respuesta,PQR-26-0115,,,,,
+57,2026-10-03T20:45:05Z,radicada,PQR-26-0102,web,sandra.pineda@ejemplo.test,Perdí la cita por demora del vehículo,reclamo,
+58,2026-10-10T13:19:01-05:00,procedencia,PQR-26-0102,,,,,si
+59,2026-10-11T22:21:25-05:00,respuesta,PQR-26-0102,,,,,
+60,2026-11-13T13:13:34Z,radicada,PQR-26-0131,correo,pqr@eps-ejemplo.test,Queja trasladada por Supersalud 3203,reclamo,
+61,2026-11-13T21:21:15-05:00,procedencia,PQR-26-0131,,,,,si
+62,2026-11-15T01:25:18Z,respuesta,PQR-26-0131,,,,,
+63,2026-10-20T11:15:42-05:00,radicada,PQR-26-0117,correo,notificaciones@eps-ejemplo.test,Acción de tutela – paciente oncológico,peticion,
+64,2026-10-22T16:15:42Z,respuesta,PQR-26-0117,,,,,
+65,2026-11-17T14:00:00-05:00,radicada,PQR-26-0134,correo,notificaciones@eps-ejemplo.test,Fallo de tutela – cumplimiento inmediato,reclamo,
+66,2026-11-09T20:02:52-05:00,radicada,PQR-26-0129,whatsapp,+57 399 555 6498,Pregunta por horario de recogida,peticion,
+67,2026-10-08T07:37:50-05:00,radicada,PQR-26-0109,web,nubia.cardenas@ejemplo.test,El conductor llegó tarde a la cita,queja,
+68,2026-10-24T21:01:38-05:00,procedencia,PQR-26-0109,,,,,si
+69,2026-10-31T13:38:59-05:00,respuesta,PQR-26-0109,,,,,
+70,2026-10-06T18:00:00-05:00,radicada,PQR-26-0107,correo,alirio.barrera@ejemplo.test,Si no me recogen a tiempo pongo una tutela,queja,
+71,2026-10-15T09:00:00-05:00,procedencia,PQR-26-0107,,,,,si
+72,2026-10-29T10:00:00-05:00,respuesta,PQR-26-0107,,,,,
+73,2026-10-19T10:00:00-05:00,radicada,PQR-26-0116,telefono,+57 399 555 1893,Trato descortés en el traslado,queja,
+74,2026-10-21T09:00:00-05:00,cambio_origen,PQR-26-0116,,,,,eps
+75,2026-10-26T15:00:00-05:00,respuesta,PQR-26-0116,,,,,
+76,2026-10-26T15:20:00-05:00,procedencia,PQR-26-0116,,,,,si
+77,2026-10-26T15:30:00-05:00,respuesta,PQR-26-0116,,,,,
+78,2026-10-21T17:49:03-05:00,radicada,PQR-26-0119,telefono,+57 399 555 3326,Me cobraron un servicio autorizado,reclamo,
+79,2026-11-07T01:07:22-05:00,procedencia,PQR-26-0119,,,,,no
+80,2026-11-14T08:18:59-05:00,respuesta,PQR-26-0119,,,,,
+81,2026-10-11T23:05:40Z,radicada,PQR-26-0110,whatsapp,+57 399 555 9307,Sugiero avisar por WhatsApp la llegada,sugerencia,
+82,2026-11-02T02:21:05-05:00,respuesta,PQR-26-0110,,,,,
