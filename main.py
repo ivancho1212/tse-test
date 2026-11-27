@@ -32,9 +32,12 @@ def pagina_pqr(args: argparse.Namespace) -> None:
 
 
 def run_sst(args: argparse.Namespace) -> None:
-    # Etapa 0: solo el punto de entrada. La lógica llega en las siguientes etapas.
-    print("run-sst: todavía no implementado", file=sys.stderr)
-    sys.exit(2)
+    from sst.proceso import procesar_escenario
+    from sst.salida import escribir_salidas
+
+    resultado = procesar_escenario(Path(args.escenario), Path(args.data))
+    escribir_salidas(resultado, Path(args.salida))
+    print(f"run-sst: {len(resultado.detalle)} trabajadores y {len(resultado.rechazos)} rechazados escritos en {args.salida}")
 
 
 def crear_parser() -> argparse.ArgumentParser:

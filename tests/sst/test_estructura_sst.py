@@ -1,6 +1,4 @@
-"""Etapa 0 de la Parte B: los datos están en su sitio, se leen y el comando run-sst existe."""
-import subprocess
-import sys
+"""Los datos de la Parte B están en su sitio y se leen. El comando run-sst se prueba en test_run_sst_e2e.py."""
 import unittest
 from pathlib import Path
 
@@ -39,22 +37,6 @@ class TestDatosParteB(unittest.TestCase):
     def test_cada_persona_tiene_un_cargo_existente(self):
         cargos = {c["codigo"] for c in leer_csv(DATA / "cargos.csv")}
         self.assertTrue(all(p["cargo"] in cargos for p in leer_csv(DATA / "personas.csv")))
-
-
-class TestComandoRunSst(unittest.TestCase):
-    def ejecutar(self, *argumentos):
-        return subprocess.run([sys.executable, str(RAIZ / "main.py"), "run-sst", *argumentos],
-                              capture_output=True, text=True)
-
-    def test_existe_y_pide_data(self):
-        proceso = self.ejecutar(str(ESCENARIO), "salida")
-        self.assertNotEqual(proceso.returncode, 0)
-        self.assertIn("--data", proceso.stderr)
-
-    def test_todavia_no_implementado(self):
-        proceso = self.ejecutar(str(ESCENARIO), "salida", "--data", str(DATA))
-        self.assertEqual(proceso.returncode, 2)
-        self.assertIn("todavía no implementado", proceso.stderr)
 
 
 if __name__ == "__main__":

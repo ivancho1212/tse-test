@@ -1,0 +1,15 @@
+archivo,id,motivo
+accidentes,7,valor_invalido
+accidentes,8,valor_invalido
+accidentes,10,fecha_invalida
+accidentes,12,fuera_de_contrato
+accidentes,16,persona_desconocida
+ausencias,3,fechas_invalidas
+ausencias,11,fechas_invalidas
+ausencias,13,sin_accidente
+ausencias,14,accidente_de_otra_persona
+ausencias,18,sin_accidente
+ausencias,35,tipo_invalido
+ausencias,46,fuera_de_contrato
+ausencias,52,persona_desconocida
+ausencias,60,sin_accidente

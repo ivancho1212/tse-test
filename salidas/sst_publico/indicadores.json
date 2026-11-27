@@ -1,0 +1,31 @@
+{
+  "escenario": "publico-2026-10",
+  "mes": "2026-10",
+  "trabajadores_del_mes": 46,
+  "dias_programados_del_mes": 1136,
+  "frecuencia": {
+    "formula": "accidentes del mes / trabajadores del mes × 100",
+    "accidentes": 2,
+    "trabajadores": 46,
+    "valor": 4.3
+  },
+  "severidad": {
+    "formula": "(días de incapacidad por AT del mes + días cargados de los accidentes del mes) / trabajadores del mes × 100",
+    "dias_incapacidad_at": 23,
+    "dias_cargados": 300,
+    "trabajadores": 46,
+    "valor": 702.2
+  },
+  "mortalidad": {
+    "formula": "accidentes mortales del 1 de enero al fin del mes / accidentes del 1 de enero al fin del mes × 100",
+    "mortales": 1,
+    "accidentes_del_ano": 7,
+    "valor": 14.3
+  },
+  "ausentismo": {
+    "formula": "días de ausencia por causa médica / días programados del mes × 100",
+    "dias_ausencia": 58,
+    "dias_programados": 1136,
+    "valor": 5.1
+  }
+}
