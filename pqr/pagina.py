@@ -101,14 +101,14 @@ PLANTILLA = """<!doctype html>
   :root {{
     --fondo: #f4f6f9; --tarjeta: #ffffff; --texto: #18202b; --suave: #5f6b7a; --borde: #e3e8ee;
     --sombra: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .05);
-    --vencida: #1f2328; --vencida-texto: #ffffff; --rojo: #d92d20; --rojo-fondo: #fdecea;
+    --vencida: #6b7280; --vencida-texto: #ffffff; --rojo: #d92d20; --rojo-fondo: #fdecea;
     --amarillo: #b54708; --amarillo-fondo: #fef4e6; --verde: #067647; --verde-fondo: #e7f6ee;
     --acento: #1d4ed8;
   }}
   @media (prefers-color-scheme: dark) {{
     :root {{
       --fondo: #0f141a; --tarjeta: #171e27; --texto: #e6ebf1; --suave: #98a4b3; --borde: #263140;
-      --sombra: none; --vencida: #e6ebf1; --vencida-texto: #0f141a; --rojo: #ff8a80; --rojo-fondo: #3b1f1d;
+      --sombra: none; --vencida: #9ca3af; --vencida-texto: #0f141a; --rojo: #ff8a80; --rojo-fondo: #3b1f1d;
       --amarillo: #f5b860; --amarillo-fondo: #3a2c17; --verde: #6fd3a0; --verde-fondo: #173326; --acento: #7aa2ff;
     }}
   }}
