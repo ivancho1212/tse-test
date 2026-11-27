@@ -4,7 +4,7 @@ Dos partes independientes, en Python 3.11+ y solo con la biblioteca estándar (s
 
 | Parte | Carpeta | Estado |
 |---|---|---|
-| A. Plazos de PQR | `pqr/` | en desarrollo |
+| A. Plazos de PQR | `pqr/` | `run-pqr` listo; página pendiente |
 | B. Indicadores SST | `sst/` | pendiente |
 
 ## Comandos
@@ -14,7 +14,12 @@ Dos partes independientes, en Python 3.11+ y solo con la biblioteca estándar (s
 python3 -m unittest discover -s tests -t .
 ```
 
-Los comandos `run-pqr`, `pagina-pqr` y `run-sst` se documentan aquí cuando estén listos.
+```bash
+# Parte A: escribe casos.csv, rechazados.csv e indicadores.json en la carpeta de salida
+python3 main.py run-pqr data/A_plazos-pqr/escenario_publico salidas/pqr_publico --data data/A_plazos-pqr
+```
+
+Los comandos `pagina-pqr` y `run-sst` se documentan aquí cuando estén listos.
 
 ## Estructura
 
@@ -22,4 +27,4 @@ Los comandos `run-pqr`, `pagina-pqr` y `run-sst` se documentan aquí cuando est�
 - `pqr/`: reglas y comando de la Parte A.
 - `tests/`: pruebas por regla y del escenario público completo.
 - `data/`: datos entregados con la prueba, sin modificar.
-- `salidas/`: salida de nuestros comandos para los escenarios públicos.
+- `salidas/pqr_publico/`: salida de `run-pqr` para el escenario público (igual a `esperado/`).
