@@ -5,44 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>¿Qué PQR vencen primero?</title>
 <style>
-  body { font-family: system-ui, sans-serif; margin: 0 auto; max-width: 720px; padding: 16px; color: #1f2328; background: #fff; }
-  h1 { font-size: 1.4rem; margin: 0 0 4px; }
-  h2 { font-size: 1.1rem; margin: 24px 0 8px; }
-  .nota { color: #57606a; margin: 0 0 16px; font-size: .9rem; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  .caso { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; align-items: center;
-           border: 1px solid #d0d7de; border-left-width: 8px; border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
-  .semaforo { grid-row: span 2; font-weight: 700; padding: 4px 8px; border-radius: 6px; color: #fff; min-width: 5.5em; text-align: center; }
-  .radicado { font-size: 1rem; }
-  .detalle { grid-column: 2; color: #57606a; font-size: .9rem; }
-  .tiempo { grid-row: 1 / span 2; grid-column: 3; text-align: right; font-weight: 600; }
-  .vencida { border-left-color: #6e1a1a; } .vencida .semaforo { background: #6e1a1a; }
-  .rojo { border-left-color: #cf222e; } .rojo .semaforo { background: #cf222e; }
-  .amarillo { border-left-color: #bf8700; } .amarillo .semaforo { background: #f2c94c; color: #3b2f00; }
-  .verde { border-left-color: #1a7f37; } .verde .semaforo { background: #1a7f37; }
-  .indicador { border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; }
-  .valor { font-size: 2rem; font-weight: 700; margin: 0; }
-  @media (max-width: 480px) { .caso { grid-template-columns: auto 1fr; } .tiempo { grid-row: auto; grid-column: 2; text-align: left; } }
+  :root {
+    --fondo: #f4f6f9; --tarjeta: #ffffff; --texto: #18202b; --suave: #5f6b7a; --borde: #e3e8ee;
+    --sombra: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 12px rgba(16, 24, 40, .05);
+    --vencida: #7a1f2b; --vencida-fondo: #f9e6e8; --rojo: #d92d20; --rojo-fondo: #fdecea;
+    --amarillo: #b54708; --amarillo-fondo: #fef4e6; --verde: #067647; --verde-fondo: #e7f6ee;
+    --acento: #1d4ed8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --fondo: #0f141a; --tarjeta: #171e27; --texto: #e6ebf1; --suave: #98a4b3; --borde: #263140;
+      --sombra: none; --vencida: #f29aa6; --vencida-fondo: #3a1d23; --rojo: #ff8a80; --rojo-fondo: #3b1f1d;
+      --amarillo: #f5b860; --amarillo-fondo: #3a2c17; --verde: #6fd3a0; --verde-fondo: #173326; --acento: #7aa2ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--texto);
+          font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 40px; }
+  header { margin-bottom: 20px; }
+  h1 { font-size: 1.6rem; letter-spacing: -.01em; margin: 0 0 4px; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); margin: 0 0 12px; }
+  .nota { color: var(--suave); margin: 0; }
+  .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 0; }
+  .conteo { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px;
+             box-shadow: var(--sombra); border-top: 4px solid; }
+  .conteo .numero { display: block; font-size: 1.5rem; font-weight: 700; }
+  .conteo .etiqueta { color: var(--suave); font-size: .85rem; }
+  .conteo.vencida { border-top-color: var(--vencida); } .conteo.rojo { border-top-color: var(--rojo); }
+  .conteo.amarillo { border-top-color: var(--amarillo); } .conteo.verde { border-top-color: var(--verde); }
+  .contenido { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .caso { display: grid; grid-template-columns: 92px 1fr auto; gap: 14px; align-items: center;
+           background: var(--tarjeta); border: 1px solid var(--borde); border-left: 5px solid; border-radius: 12px;
+           padding: 12px 16px; box-shadow: var(--sombra); }
+  .semaforo { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: .8rem;
+               font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .semaforo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .datos { display: flex; flex-direction: column; min-width: 0; }
+  .radicado { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+  .detalle { color: var(--suave); font-size: .9rem; }
+  .plazo { display: flex; flex-direction: column; text-align: right; }
+  .tiempo { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .vence { color: var(--suave); font-size: .8rem; }
+  .vencida { border-left-color: var(--vencida); } .vencida .semaforo { color: var(--vencida); background: var(--vencida-fondo); }
+  .vencida .tiempo { color: var(--vencida); }
+  .rojo { border-left-color: var(--rojo); } .rojo .semaforo { color: var(--rojo); background: var(--rojo-fondo); }
+  .amarillo { border-left-color: var(--amarillo); } .amarillo .semaforo { color: var(--amarillo); background: var(--amarillo-fondo); }
+  .verde { border-left-color: var(--verde); } .verde .semaforo { color: var(--verde); background: var(--verde-fondo); }
+  .indicador { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 18px;
+                box-shadow: var(--sombra); position: sticky; top: 16px; }
+  .valor { font-size: 2.6rem; font-weight: 800; letter-spacing: -.02em; margin: 0; color: var(--acento); }
+  .barra { height: 8px; background: var(--borde); border-radius: 999px; overflow: hidden; margin: 10px 0 14px; }
+  .barra span { display: block; height: 100%; background: var(--acento); border-radius: 999px; }
+  .indicador p { margin: 0 0 8px; }
+  .formula { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; color: var(--suave);
+              background: var(--fondo); border-radius: 8px; padding: 8px 10px; margin-top: 12px !important; }
+  .vacio { color: var(--suave); background: var(--tarjeta); border-radius: 12px; padding: 24px; text-align: center; }
+  @media (max-width: 760px) {
+    .contenido { grid-template-columns: 1fr; }
+    .indicador { position: static; order: -1; }
+  }
+  @media (max-width: 480px) {
+    h1 { font-size: 1.3rem; }
+    .resumen { grid-template-columns: repeat(2, 1fr); }
+    .caso { grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .semaforo { grid-column: 1 / -1; }
+  }
 </style>
 </head>
 <body>
-<h1>¿Qué PQR vencen primero?</h1>
-<p class="nota">Situación al 18/11/2026 08:00 (hora de Bogotá). 8 PQR abiertas, la más urgente arriba.</p>
-<ul>
-<li class="caso vencida" data-radicado="PQR-26-0130"><span class="semaforo">Vencida</span><strong class="radicado">PQR-26-0130</strong><span class="detalle">Reclamo · EPS · Tutela</span><span class="tiempo">Venció hace 143 h 0 min</span></li>
-<li class="caso vencida" data-radicado="PQR-26-0120"><span class="semaforo">Vencida</span><strong class="radicado">PQR-26-0120</strong><span class="detalle">Queja · Usuario</span><span class="tiempo">Venció el 13/11/2026</span></li>
-<li class="caso rojo" data-radicado="PQR-26-0133"><span class="semaforo">Rojo</span><strong class="radicado">PQR-26-0133</strong><span class="detalle">Petición · EPS · Jurídico</span><span class="tiempo">12 h 0 min</span></li>
-<li class="caso amarillo" data-radicado="PQR-26-0134"><span class="semaforo">Amarillo</span><strong class="radicado">PQR-26-0134</strong><span class="detalle">Reclamo · EPS · Tutela</span><span class="tiempo">30 h 0 min</span></li>
-<li class="caso rojo" data-radicado="PQR-26-0123"><span class="semaforo">Rojo</span><strong class="radicado">PQR-26-0123</strong><span class="detalle">Reclamo · Usuario</span><span class="tiempo">1 día hábil</span></li>
-<li class="caso amarillo" data-radicado="PQR-26-0126"><span class="semaforo">Amarillo</span><strong class="radicado">PQR-26-0126</strong><span class="detalle">Queja · Usuario</span><span class="tiempo">4 días hábiles</span></li>
-<li class="caso verde" data-radicado="PQR-26-0129"><span class="semaforo">Verde</span><strong class="radicado">PQR-26-0129</strong><span class="detalle">Petición · Usuario</span><span class="tiempo">9 días hábiles</span></li>
-<li class="caso verde" data-radicado="PQR-26-0132"><span class="semaforo">Verde</span><strong class="radicado">PQR-26-0132</strong><span class="detalle">Petición · Usuario</span><span class="tiempo">13 días hábiles</span></li>
-</ul>
-<h2>Oportunidad de octubre de 2026</h2>
-<section class="indicador">
-  <p class="valor" data-oportunidad>69,2 %</p>
-  <p>9 respondidas a tiempo de 13 que vencían en el mes.</p>
-  <p class="nota">Fórmula: respondidas_a_tiempo / vencen_en_el_mes × 100</p>
-</section>
+<main>
+<header>
+  <h1>¿Qué PQR vencen primero?</h1>
+  <p class="nota">Situación al 18/11/2026 08:00 (hora de Bogotá). 8 PQR abiertas, la más urgente arriba.</p>
+  <div class="resumen">
+<div class="conteo vencida"><span class="numero">2</span><span class="etiqueta">Vencida</span></div>
+<div class="conteo rojo"><span class="numero">2</span><span class="etiqueta">Rojo</span></div>
+<div class="conteo amarillo"><span class="numero">2</span><span class="etiqueta">Amarillo</span></div>
+<div class="conteo verde"><span class="numero">2</span><span class="etiqueta">Verde</span></div>
+  </div>
+</header>
+<div class="contenido">
+  <section>
+    <h2>PQR abiertas</h2>
+    <ul>
+<li class="caso vencida" data-radicado="PQR-26-0130"><span class="semaforo">Vencida</span><div class="datos"><strong class="radicado">PQR-26-0130</strong><span class="detalle">Reclamo · EPS · Tutela</span></div><div class="plazo"><span class="tiempo">Venció hace 143 h 0 min</span><span class="vence">Plazo: 12/11/2026 09:00</span></div></li>
+<li class="caso vencida" data-radicado="PQR-26-0120"><span class="semaforo">Vencida</span><div class="datos"><strong class="radicado">PQR-26-0120</strong><span class="detalle">Queja · Usuario</span></div><div class="plazo"><span class="tiempo">Venció el 13/11/2026</span><span class="vence">Plazo: 13/11/2026 23:59</span></div></li>
+<li class="caso rojo" data-radicado="PQR-26-0133"><span class="semaforo">Rojo</span><div class="datos"><strong class="radicado">PQR-26-0133</strong><span class="detalle">Petición · EPS · Jurídico</span></div><div class="plazo"><span class="tiempo">12 h 0 min</span><span class="vence">Plazo: 18/11/2026 20:00</span></div></li>
+<li class="caso amarillo" data-radicado="PQR-26-0134"><span class="semaforo">Amarillo</span><div class="datos"><strong class="radicado">PQR-26-0134</strong><span class="detalle">Reclamo · EPS · Tutela</span></div><div class="plazo"><span class="tiempo">30 h 0 min</span><span class="vence">Plazo: 19/11/2026 14:00</span></div></li>
+<li class="caso rojo" data-radicado="PQR-26-0123"><span class="semaforo">Rojo</span><div class="datos"><strong class="radicado">PQR-26-0123</strong><span class="detalle">Reclamo · Usuario</span></div><div class="plazo"><span class="tiempo">1 día hábil</span><span class="vence">Plazo: 19/11/2026 23:59</span></div></li>
+<li class="caso amarillo" data-radicado="PQR-26-0126"><span class="semaforo">Amarillo</span><div class="datos"><strong class="radicado">PQR-26-0126</strong><span class="detalle">Queja · Usuario</span></div><div class="plazo"><span class="tiempo">4 días hábiles</span><span class="vence">Plazo: 24/11/2026 23:59</span></div></li>
+<li class="caso verde" data-radicado="PQR-26-0129"><span class="semaforo">Verde</span><div class="datos"><strong class="radicado">PQR-26-0129</strong><span class="detalle">Petición · Usuario</span></div><div class="plazo"><span class="tiempo">9 días hábiles</span><span class="vence">Plazo: 01/12/2026 23:59</span></div></li>
+<li class="caso verde" data-radicado="PQR-26-0132"><span class="semaforo">Verde</span><div class="datos"><strong class="radicado">PQR-26-0132</strong><span class="detalle">Petición · Usuario</span></div><div class="plazo"><span class="tiempo">13 días hábiles</span><span class="vence">Plazo: 07/12/2026 23:59</span></div></li>
+    </ul>
+  </section>
+  <aside class="indicador">
+    <h2>Oportunidad de octubre de 2026</h2>
+    <p class="valor" data-oportunidad>69,2 %</p>
+    <div class="barra"><span style="width: 69.2%"></span></div>
+    <p>9 respondidas a tiempo de 13 que vencían en el mes.</p>
+    <p class="formula">Fórmula: respondidas_a_tiempo / vencen_en_el_mes × 100</p>
+  </aside>
+</div>
+</main>
 </body>
 </html>
