@@ -1,0 +1,9 @@
+codigo,cargo,jornada
+CON,Conductor,L-S
+AUX,Auxiliar de traslado,L-S
+MEC,Mecánico,L-S
+COR,Coordinador de rutas,L-S
+ADM,Auxiliar administrativo,L-V
+CTB,Contador,L-V
+SST,Responsable SST,L-V
+GER,Gerente,L-V

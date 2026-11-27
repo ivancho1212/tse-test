@@ -5,7 +5,7 @@ Dos partes independientes, en Python 3.11+ y solo con la biblioteca estándar (s
 | Parte | Carpeta | Estado |
 |---|---|---|
 | A. Plazos de PQR | `pqr/` | listo (`run-pqr` y `pagina-pqr`) |
-| B. Indicadores SST | `sst/` | pendiente |
+| B. Indicadores SST | `sst/` | en desarrollo (datos y punto de entrada `run-sst`) |
 
 ## Comandos
 
@@ -30,6 +30,7 @@ El comando `run-sst` se documenta aquí cuando esté listo.
 
 - `comun/`: utilidades técnicas compartidas (archivos, redondeo). Sin reglas de negocio.
 - `pqr/`: reglas y comando de la Parte A.
+- `sst/`: reglas y comando de la Parte B.
 - `tests/`: pruebas por regla y del escenario público completo.
 - `data/`: datos entregados con la prueba, sin modificar.
 - `salidas/pqr_publico/`: salida de `run-pqr` para el escenario público (igual a `esperado/`).

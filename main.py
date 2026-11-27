@@ -2,6 +2,7 @@
 
   python3 main.py run-pqr <carpeta-escenario> <carpeta-salida> --data <carpeta-data>
   python3 main.py pagina-pqr <carpeta-escenario> <archivo.html> --data <carpeta-data>
+  python3 main.py run-sst <carpeta-escenario> <carpeta-salida> --data <carpeta-data>
 """
 import argparse
 import sys
@@ -30,6 +31,12 @@ def pagina_pqr(args: argparse.Namespace) -> None:
     print(f"pagina-pqr: página escrita en {archivo}. Ábrela en el navegador.")
 
 
+def run_sst(args: argparse.Namespace) -> None:
+    # Etapa 0: solo el punto de entrada. La lógica llega en las siguientes etapas.
+    print("run-sst: todavía no implementado", file=sys.stderr)
+    sys.exit(2)
+
+
 def crear_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="main.py", description="Prueba técnica TSE")
     comandos = parser.add_subparsers(dest="comando", required=True)
@@ -45,6 +52,13 @@ def crear_parser() -> argparse.ArgumentParser:
     pagina.add_argument("html", help="archivo HTML que se escribe")
     pagina.add_argument("--data", required=True, help="carpeta con config.json y festivos_co.csv")
     pagina.set_defaults(ejecutar=pagina_pqr)
+
+    sst = comandos.add_parser("run-sst", help="Parte B: indicadores SST del mes")
+    sst.add_argument("escenario", help="carpeta con escenario.json, accidentes.csv y ausencias.csv")
+    sst.add_argument("salida", help="carpeta donde se escriben los resultados")
+    sst.add_argument("--data", required=True,
+                     help="carpeta con config.json, festivos_co.csv, cargos.csv y personas.csv")
+    sst.set_defaults(ejecutar=run_sst)
     return parser
 
 
