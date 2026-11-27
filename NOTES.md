@@ -4,7 +4,7 @@
 | Parte | Horas |
 |---|---|
 | A. PQR | ~3 h |
-| B. SST | — |
+| B. SST | ~1 h |
 
 ## Parte A: decisiones e interpretaciones
 
@@ -30,12 +30,31 @@ de IA, revisión etapa por etapa, pruebas, integración y página.
   vencido muestra su fecha de vencimiento, sin calcular días hábiles de atraso (sería una regla no definida).
 
 ## Parte B: decisiones e interpretaciones
-(se completa al terminar la parte)
+
+**Tiempo: ~1 hora.**
+
+- **Fechas y empleo:** todas las fechas son días del calendario de Bogotá, sin horas ni conversión de zona. Fecha
+  válida = exactamente `YYYY-MM-DD` con dígitos 0–9 y una fecha real. Empleada si `ingreso ≤ día < retiro`.
+- **Crudo vs. aceptado:** accidentes y ausencias se leen como texto y se validan así (sin recortar ni normalizar;
+  ids comparados como texto, `011` ≠ `11`). Solo los aceptados se convierten y llegan a los cálculos; un rechazado
+  no puede contar en nada.
+- **Validación:** en el orden exacto de las reglas 4 y 5; primero accidentes, porque una `incapacidad_laboral`
+  necesita saber si su accidente quedó aceptado. `dias_cargados` se valida con `[0-9]+` (`007` sí; `+7`, `7.0`, no).
+- **Tres conteos distintos por trabajador:** días programados (empleo + jornada L-V/L-S − domingos − festivos);
+  días de ausencia (programados cubiertos por una incapacidad común o laboral); días de incapacidad AT (días de
+  calendario empleados cubiertos por una laboral, domingos y festivos incluidos). Un día cubierto dos veces cuenta una.
+- **Severidad:** días AT del mes (aunque el accidente sea de un mes anterior) + `dias_cargados` solo de los
+  accidentes del mes. **Mortalidad:** acumulada del 1 de enero al fin del mes.
+- **Redondeo:** `Decimal` half up a `redondeo_decimales`; `null` si el denominador es 0 (los conteos se escriben igual).
+- **Interpretación:** una `incapacidad_laboral` que empieza antes de la fecha de su accidente no tiene tratamiento
+  especial: si pasa las validaciones de la regla 5 se acepta y sus días cuentan normalmente.
 
 ## Uso de IA
 - **Parte A:** usé IA como apoyo para implementar y revisar el código y las pruebas, etapa por etapa. Revisé cada
   etapa y su resultado contra el escenario público, y puedo explicar y modificar cualquier línea durante la
   revisión técnica.
+- **Parte B:** igual: IA como apoyo en el desarrollo, la revisión y las pruebas. Revisé y validé el código final
+  contra el escenario público y las reglas del enunciado.
 
 ## Qué haría después
-- Parte B (SST): el comando `run-sst` con sus pruebas, en `sst/`, separada de la Parte A.
+- Parte B: nada pendiente; queda lista para revisión.
