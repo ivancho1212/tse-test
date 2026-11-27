@@ -4,7 +4,7 @@ Dos partes independientes, en Python 3.11+ y solo con la biblioteca estándar (s
 
 | Parte | Carpeta | Estado |
 |---|---|---|
-| A. Plazos de PQR | `pqr/` | `run-pqr` listo; página pendiente |
+| A. Plazos de PQR | `pqr/` | listo (`run-pqr` y `pagina-pqr`) |
 | B. Indicadores SST | `sst/` | pendiente |
 
 ## Comandos
@@ -19,7 +19,12 @@ python3 -m unittest discover -s tests -t .
 python3 main.py run-pqr data/A_plazos-pqr/escenario_publico salidas/pqr_publico --data data/A_plazos-pqr
 ```
 
-Los comandos `pagina-pqr` y `run-sst` se documentan aquí cuando estén listos.
+```bash
+# Parte A: página «¿Qué PQR vencen primero?» (HTML estático; se abre con doble clic o en el navegador)
+python3 main.py pagina-pqr data/A_plazos-pqr/escenario_publico salidas/pagina_pqr.html --data data/A_plazos-pqr
+```
+
+El comando `run-sst` se documenta aquí cuando esté listo.
 
 ## Estructura
 
@@ -28,3 +33,4 @@ Los comandos `pagina-pqr` y `run-sst` se documentan aquí cuando estén listos.
 - `tests/`: pruebas por regla y del escenario público completo.
 - `data/`: datos entregados con la prueba, sin modificar.
 - `salidas/pqr_publico/`: salida de `run-pqr` para el escenario público (igual a `esperado/`).
+- `salidas/pagina_pqr.html`: la página generada para el escenario público.
