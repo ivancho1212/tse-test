@@ -1,6 +1,6 @@
 # Prueba técnica TSE
 
-Dos partes independientes, en Python 3.10+ y solo con la biblioteca estándar (sin dependencias que instalar).
+Dos partes independientes, en Python 3.11+ y solo con la biblioteca estándar (sin dependencias que instalar).
 
 | Parte | Carpeta | Estado |
 |---|---|---|
